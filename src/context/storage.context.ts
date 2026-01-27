@@ -1,0 +1,9 @@
+import { createContext, type Dispatch, type SetStateAction } from "react";
+import type { ExcalidrawStorage } from "../storage.types";
+
+type StorageContextProps = {
+  storage: ExcalidrawStorage[] | null;
+  setStorage: Dispatch<SetStateAction<ExcalidrawStorage[] | null>>
+}
+
+export const StorageContext = createContext<StorageContextProps | undefined>(undefined)
