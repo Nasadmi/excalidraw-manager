@@ -171,7 +171,7 @@ export const Links = () => {
         const name = formData.get("name");
         const description = formData.get("description");
         const url = formData.get("url");
-        if (!name || !description || !url || !storage || name === "") return;
+        if (!name || typeof description !== 'string' || !url || !storage || name === "") return;
         const newLink: Partial<Link> = {
           name: name as string,
           description: description as string,
@@ -231,7 +231,7 @@ export const Links = () => {
         const name = formData.get("name");
         const description = formData.get("description");
         const url = formData.get("url");
-        if (!name || !description || !url || !selectedFolder || !storage || name === "") return;
+        if (!name || typeof description !== 'string' || !url || !selectedFolder || !storage || name === "") return;
         const newLink: Link = {
           name: name as string,
           description: description as string,
@@ -274,10 +274,9 @@ export const Links = () => {
               </ul>
               <ul
                 className="flex mt-3 gap-9 [&>li>button]:cursor-pointer"
-                onClick={() => editLink(link)}
               >
                 <li>
-                  <button className="p-1.5 rounded-full bg-cyan-500">
+                  <button className="p-1.5 rounded-full bg-cyan-500" onClick={() => editLink(link)}>
                     <PencilIcon className="size-5 text-white" />
                   </button>
                 </li>
