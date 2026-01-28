@@ -42,8 +42,8 @@ export const FolderComponent = ({ folder }: { folder: ExcalidrawStorage }) => {
           )) || <FolderIcon className="size-5 text-indigo-800" />}
           <span className="mt-1">{folder.name}</span>
         </div>
-        {opened.includes(folder.name) && folder.subfolders && (
-          <ul className="ml-7">
+        {opened.includes(folder.name) && folder.subfolders && folder.subfolders.length > 0 && (
+          <ul className="ml-7 mt-2">
             {folder.subfolders.map((sub) => (
               <FolderComponent folder={sub} key={sub.name} />
             ))}

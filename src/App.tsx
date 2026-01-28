@@ -1,6 +1,5 @@
 import { Links } from "./components/Links";
 import { Sidebar } from "./components/Sidebar";
-import { useStorage } from "./hooks/useStorage";
 import { FolderProvider } from "./providers/Folder.provider";
 
 function App() {
@@ -14,7 +13,7 @@ function App() {
           <nav className="col-span-3 row-span-1">
             <h1>Nav</h1>
           </nav>
-          <section className="col-span-3 row-span-8">
+          <section className="col-span-3 row-span-8 gap-2 grid grid-cols-3 grid-rows-3">
             <Links />
           </section>
         </FolderProvider>

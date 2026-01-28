@@ -7,14 +7,15 @@ export const StorageProvider = ({ children }: { children: ReactNode }) => {
   
   useEffect(() => {
     const local = localStorage.getItem("storage");
-
     if (local) {
       setStorage(JSON.parse(local));
     }
   }, []);
 
+  const updateLocal = (newStorage: ExcalidrawStorage[]) => localStorage.setItem('storage', JSON.stringify(newStorage))
+
   return (
-    <StorageContext.Provider value={{ storage, setStorage }}>
+    <StorageContext.Provider value={{ storage, setStorage, updateLocal }}>
       {children}
     </StorageContext.Provider>
   );
