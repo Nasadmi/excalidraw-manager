@@ -3,12 +3,14 @@ import { StorageContext } from "../context/storage.context";
 import type { ExcalidrawStorage } from "../storage.types";
 
 export const StorageProvider = ({ children }: { children: ReactNode }) => {
-  const [storage, setStorage] = useState<ExcalidrawStorage[] | null>(null);
+  const [storage, setStorage] = useState<ExcalidrawStorage[]>([]);
   
   useEffect(() => {
     const local = localStorage.getItem("storage");
     if (local) {
       setStorage(JSON.parse(local));
+    } else {
+      localStorage.setItem('storage', '[]')
     }
   }, []);
 

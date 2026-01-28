@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { useFolder } from "../hooks/useFolder";
 import { useStorage } from "../hooks/useStorage";
 import type { ExcalidrawStorage, Link } from "../storage.types";
@@ -12,6 +12,7 @@ import {
 } from "@heroicons/react/24/solid";
 import { alerts, toast } from "../lib/alert";
 import { existsName } from "../lib/exists";
+import { useFilter } from "../hooks/useFilter";
 
 const findLinks = (
   storage: ExcalidrawStorage[],
@@ -103,18 +104,18 @@ const createLink = (
 export const Links = () => {
   const { selectedFolder } = useFolder();
   const { storage, setStorage, updateLocal } = useStorage();
-  const [links, setLinks] = useState<Link[] | undefined>(undefined);
   const formEditRef = useRef<HTMLFormElement | null>(null);
   const formAddRef = useRef<HTMLFormElement | null>(null);
+  const { linksToFilter, setLinksToFilter, filtered } = useFilter()
 
   useEffect(() => {
     if (!storage || !selectedFolder) return;
-    setLinks(findLinks(storage, selectedFolder));
+    setLinksToFilter(findLinks(storage, selectedFolder) || []);
   }, [selectedFolder, storage]);
 
   const handleRemove = (name: string) => {
     setStorage((prev) => {
-      if (!prev) return null;
+      if (!prev) return prev;
       const newStorage = deleteLink(prev, name);
       updateLocal(newStorage);
       return [...newStorage];
@@ -248,9 +249,11 @@ export const Links = () => {
 
   return (
     <>
-      {links && (
+      { selectedFolder ? (
         <>
-          {links.map((link, i) => (
+          {linksToFilter.length > 0 && (
+        <>
+          {filtered.map((link, i) => (
             <article
               key={i}
               className="bg-indigo-200 p-2 rounded-xl flex flex-col justify-center items-center"
@@ -308,6 +311,10 @@ export const Links = () => {
           <PlusCircleIcon className="size-24 text-indigo-900" />
         </button>
       </article>
+        </>
+      ) : (
+        <h1>Create or select a folder</h1>
+      ) }
     </>
   );
 };

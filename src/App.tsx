@@ -1,5 +1,7 @@
 import { Links } from "./components/Links";
+import { Navigation } from "./components/Navigation";
 import { Sidebar } from "./components/Sidebar";
+import { FilterProvider } from "./providers/Filter.provider";
 import { FolderProvider } from "./providers/Folder.provider";
 
 function App() {
@@ -10,12 +12,14 @@ function App() {
           <div className="col-span-1 row-span-9">
             <Sidebar />
           </div>
-          <nav className="col-span-3 row-span-1">
-            <h1>Nav</h1>
-          </nav>
-          <section className="col-span-3 row-span-8 gap-2 grid grid-cols-3 grid-rows-3">
-            <Links />
-          </section>
+          <FilterProvider>
+            <nav className="col-span-3 row-span-1 flex items-center justify-between">
+              <Navigation />
+            </nav>
+            <section className="col-span-3 row-span-8 gap-2 grid grid-cols-3 grid-rows-3">
+              <Links />
+            </section>
+          </FilterProvider>
         </FolderProvider>
       </div>
     </main>
